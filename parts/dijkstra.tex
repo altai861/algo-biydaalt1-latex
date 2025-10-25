@@ -1,0 +1,20 @@
+\section{Dijkstra’s Algorithm}
+
+\subsection{Principle}
+Dijkstra’s algorithm finds the shortest path from a source node to all others in a weighted graph.
+
+\subsection{Pseudocode}
+\begin{lstlisting}
+procedure Dijkstra(Graph, source)
+    for each vertex v in Graph do
+        dist[v] := infinity
+    dist[source] := 0
+    Q := all vertices
+    while Q not empty do
+        u := vertex in Q with smallest dist[u]
+        remove u from Q
+        for each neighbor v of u do
+            alt := dist[u] + weight(u, v)
+            if alt < dist[v] then
+                dist[v] := alt
+\end{lstlisting}

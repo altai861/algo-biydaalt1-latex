@@ -1,0 +1,18 @@
+\section{Depth-First Search (DFS)}
+
+\subsection{Principle}
+DFS explores as deep as possible before backtracking.
+
+\subsection{Pseudocode}
+\begin{lstlisting}
+procedure DFS(Graph, v)
+    mark v as visited
+    for each neighbor u of v do
+        if u is not visited then
+            DFS(Graph, u)
+\end{lstlisting}
+
+\subsection{Complexity}
+\[
+\text{Time: } O(V + E), \quad \text{Space: } O(V)
+\]

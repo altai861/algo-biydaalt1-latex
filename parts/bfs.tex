@@ -1,0 +1,26 @@
+\section{Breadth-First Search (BFS)}
+
+\subsection{Principle}
+BFS explores the graph level by level, visiting all vertices at one depth before moving to the next.
+
+\subsection{Pseudocode}
+\begin{lstlisting}
+procedure BFS(Graph, start)
+    create a queue Q
+    mark start as visited
+    enqueue(start, Q)
+    while Q is not empty do
+        v := dequeue(Q)
+        for each neighbor u of v do
+            if u is not visited then
+                mark u as visited
+                enqueue(u, Q)
+\end{lstlisting}
+
+\subsection{Complexity}
+\[
+\text{Time: } O(V + E), \quad \text{Space: } O(V)
+\]
+
+\subsection{Correctness Proof (Loop Invariant)}
+At the start of each iteration, all discovered vertices are either in the queue or already explored.

@@ -1,0 +1,44 @@
+\documentclass[12pt,a4paper]{article}
+
+% ----- Packages -----
+\usepackage[utf8]{inputenc}
+\usepackage[T2A]{fontenc}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{geometry}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{listings}
+\usepackage{enumitem}
+
+% ----- Page setup -----
+\geometry{margin=1in}
+\setlength{\parskip}{0.8em}
+\setlength{\parindent}{0pt}
+
+% ----- Title -----
+\title{Алгоритмын зохиомж бие даалт 1}
+\author{Г. Алтай \\ Оюутны код: B222270028 \\ Хичээл: Алгоритмын зохиомж (F.CSM301)}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+\newpage
+\tableofcontents
+\newpage
+
+% Include algorithm sections
+\input{parts/bfs}
+\newpage
+\input{parts/dfs}
+\newpage
+\input{parts/dijkstra}
+
+\section{Conclusion}
+BFS, DFS, and Dijkstra’s algorithms are foundational for graph processing.
+Their efficiency, correctness, and proofs ensure reliability in various applications.
+
+\end{document}
