@@ -1,6 +1,5 @@
-\documentclass[12pt,a4paper]{article}
+\documentclass[11pt,a4paper]{article}
 
-% ----- Packages -----
 \usepackage[utf8]{inputenc}
 \usepackage[T2A]{fontenc}
 \usepackage{fontspec}
@@ -13,12 +12,29 @@
 \usepackage{listings}
 \usepackage{enumitem}
 
-% ----- Page setup -----
+\lstdefinelanguage{Pseudo}{
+    morekeywords={procedure,for,while,if,else,return,do,then,end,create,mark,enqueue,dequeue},
+    sensitive=false,
+    morecomment=[l]{//},
+    morestring=[b]"
+}
+
+\lstset{
+    language=Pseudo,
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{blue}\bfseries,
+    commentstyle=\color{green!50!black}\itshape,
+    backgroundcolor=\color{gray!10},
+    frame=single,
+    numbers=left,
+    numberstyle=\tiny,
+    breaklines=true
+}
+
 \geometry{margin=1in}
 \setlength{\parskip}{0.8em}
 \setlength{\parindent}{0pt}
 
-% ----- Title -----
 \title{Алгоритмын зохиомж бие даалт 1}
 \author{Г. Алтай \\ Оюутны код: B222270028 \\ Хичээл: Алгоритмын зохиомж (F.CSM301)}
 \date{\today}
@@ -27,18 +43,17 @@
 
 \maketitle
 \newpage
+\renewcommand{\contentsname}{Агуулга} 
 \tableofcontents
 \newpage
 
-% Include algorithm sections
 \input{parts/bfs}
 \newpage
 \input{parts/dfs}
 \newpage
 \input{parts/dijkstra}
 
-\section{Conclusion}
-BFS, DFS, and Dijkstra’s algorithms are foundational for graph processing.
-Their efficiency, correctness, and proofs ensure reliability in various applications.
+\newpage
+\input{parts/conclusion}
 
 \end{document}
