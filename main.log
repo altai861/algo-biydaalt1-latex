@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999996 (TeX Live 2025/dev/Debian) (preloaded format=xelatex 2025.10.25)  25 OCT 2025 18:39
+This is XeTeX, Version 3.141592653-2.6-0.999996 (TeX Live 2025/dev/Debian) (preloaded format=xelatex 2025.10.25)  26 OCT 2025 16:28
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -594,17 +594,82 @@ Overfull \hbox (19.41298pt too wide) in paragraph at lines 12--13
 TimesNewRoman(0)/m/n/10.95 BFS-г граф дахь холбогдсон бүрэлдэхүүнүүдийг
  []
 
+
+Overfull \hbox (37.87231pt too wide) in paragraph at lines 19--20
+\TU/TimesNewRoman(0)/m/n/10.95 дараалал руугаа enqueue функцийг ашиглан нэмнэ, 
+тухайн зангилааг visited буюу шалгасан зангилаануудаа
+ []
+
 LaTeX Font Info:    Font shape `TU/lmtt/bx/n' in size <10> not available
-(Font)              Font shape `TU/lmtt/b/n' tried instead on input line 19.
+(Font)              Font shape `TU/lmtt/b/n' tried instead on input line 23.
+
+
+[3])
+
+[4] (./parts/dfs.tex
+Overfull \hbox (6.66388pt too wide) in paragraph at lines 4--5
+\TU/TimesNewRoman(0)/m/n/10.95 DFS алгоритм нь графын зангилаануудын сонгогдсон
+ хөршийн зангилаануудыг эхэлж шалгадгаараа
+ []
+
+
+Overfull \hbox (8.72507pt too wide) in paragraph at lines 4--5
+\TU/TimesNewRoman(0)/m/n/10.95 зангилаа шалгах бус эхлээд байж болох хамгийн гү
+нзгий түвшин рүү явж шалгалт хийгээд түүнийхээ
+ []
+
+)
+Overfull \hbox (13.75507pt too wide) in paragraph at lines 44--53
+\TU/TimesNewRoman(0)/m/n/10.95 Рекурсив stack эсвэл гарын stack-д хөрш зангилаа
+ны мэдээлэл хадгалагддаг. Хамгийн муу тохиолдолд
+ []
+
+
+
+[5] (./parts/dijkstra.tex
+Overfull \hbox (6.36009pt too wide) in paragraph at lines 4--6
+\TU/TimesNewRoman(0)/m/n/10.95 Dijkstra алгоритм нь \TU/TimesNewRoman(0)/b/n/10
+.95 weighted граф \TU/TimesNewRoman(0)/m/n/10.95 дээр \TU/TimesNewRoman(0)/b/n/
+10.95 эхлэл зангилаанаас бусад бүх зангилаа хүртэлх хамгийн
+ []
+
+
+Overfull \hbox (3.65874pt too wide) in paragraph at lines 43--45
+\TU/TimesNewRoman(0)/m/n/10.95 Энд priority queue (min-heap) ашигласнаар зангил
+аа нэмэх, устгах, шинэчлэх үйлдлүүд logV хугацаа
+ []
+
 )
 
-[3] (./parts/dfs.tex)
+[6]
 
-[4] (./parts/dijkstra.tex)
+[7] (./parts/conclusion.tex
+Overfull \hbox (7.50783pt too wide) in paragraph at lines 5--6
+[]\TU/TimesNewRoman(0)/m/n/10.95 BFS нь графыг түвшин бүрээр өргөжүүлэн хайдаг 
+бол DFS нь нэг чиглэлд гүн орж хайдаг онцлогтой.
+ []
 
-[5] (./parts/conclusion.tex)
 
-[6] (./main.aux)
+Overfull \hbox (1.29376pt too wide) in paragraph at lines 7--8
+\TU/TimesNewRoman(0)/m/n/10.95 priority queue ашиглан хамгийн бага зайтай занги
+лааг сонгох замаар ажилладаг. Энэ нь алгоритмын
+ []
+
+)
+Overfull \hbox (5.43459pt too wide) in paragraph at lines 9--58
+\TU/TimesNewRoman(0)/m/n/10.95 чиглэлийн олон төрлийн програмчлалын үндэс суури
+йг бүрдүүлдэг. Тэдгээрийн логик, зөв ажиллах
+ []
+
+
+Overfull \hbox (2.6947pt too wide) in paragraph at lines 9--58
+\TU/TimesNewRoman(0)/m/n/10.95 баталгаа, үр ашигийг судалснаар граф онол болон 
+алгоритмын шинжилгээний цаашдын судалгаанд
+ []
+
+
+
+[8] (./main.aux)
  ***********
 LaTeX2e <2024-11-01> patch level 2
 L3 programming layer <2025-01-18>
@@ -613,22 +678,16 @@ L3 programming layer <2025-01-18>
 
 LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
-
-Package rerunfilecheck Warning: File `main.out' has changed.
-(rerunfilecheck)                Rerun to get outlines right
-(rerunfilecheck)                or use package `bookmark'.
-
-Package rerunfilecheck Info: Checksums for `main.out':
-(rerunfilecheck)             Before: 5D8DA09B672FA96D0C5DE1EBE1DA7A9A;1937
-(rerunfilecheck)             After:  5A6F0B68D75FBCD6B28B2A7FA356F5D4;1943.
+Package rerunfilecheck Info: File `main.out' has not changed.
+(rerunfilecheck)             Checksum: 34C484A6B2DF691FC4222CFD5E736827;2664.
  ) 
 Here is how much of TeX's memory you used:
- 15162 strings out of 475106
- 281907 string characters out of 5766693
- 789244 words of memory out of 5000000
- 37897 multiletter control sequences out of 15000+600000
+ 15179 strings out of 475106
+ 282110 string characters out of 5766693
+ 816971 words of memory out of 5000000
+ 37914 multiletter control sequences out of 15000+600000
  566398 words of font info for 87 fonts, out of 8000000 for 9000
  682 hyphenation exceptions out of 8191
- 79i,6n,93p,541b,1100s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 79i,6n,93p,1081b,1802s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on main.pdf (6 pages).
+Output written on main.pdf (8 pages).

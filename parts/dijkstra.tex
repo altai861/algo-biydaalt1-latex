@@ -1,20 +1,50 @@
-\section{Dijkstra’s Algorithm}
+\section{Dijkstra's Algorithm}
 
-\subsection{Principle}
-Dijkstra’s algorithm finds the shortest path from a source node to all others in a weighted graph.
+\subsection{Танилцуулга}
+Dijkstra алгоритм нь \textbf{weighted граф} дээр \textbf{эхлэл зангилаанаас бусад бүх зангилаа хүртэлх хамгийн богино замыг олох} алгоритм юм.  
+Энэ нь \textbf{non-negative weights} (жингүй болон эерэг жинтэй) графт ашиглагдана. Алгоритм greedy зарчмаар ажиллаж, эхлээд хамгийн ойрын зангилааг сонгож, дараа нь түүнтэй холбогдсон хөрш зангилааг шинэчилнэ.
 
-\subsection{Pseudocode}
-\begin{lstlisting}
-procedure Dijkstra(Graph, source)
-    for each vertex v in Graph do
-        dist[v] := infinity
-    dist[source] := 0
-    Q := all vertices
-    while Q not empty do
-        u := vertex in Q with smallest dist[u]
-        remove u from Q
-        for each neighbor v of u do
-            alt := dist[u] + weight(u, v)
-            if alt < dist[v] then
-                dist[v] := alt
+Үндсэн хэрэглээ:
+\begin{enumerate}
+    \item \textbf{Замын уртыг олох:} Сүлжээ, газрын зураг, GPS системд хамгийн богино замыг олоход хэрэглэгдэнэ.
+    \item \textbf{Сүлжээний routing:} Дата эсвэл сүлжээний пакетийг чиглүүлэхэд ашиглагдана.
+\end{enumerate}
+
+\subsection{Үндсэн зарчим Pseudocode}
+
+Dijkstra алгоритм нь priority queue ашиглан хамгийн богино замтай зангилааг сонгож, хөршүүдийн зайг шинэчилдэг. Priority Queue ашиглахдаа minimum priority queue ашиглах ба энэ өгөгдлийн бүтэц нь тухайн элементийг ямар нэг утгаар нь эрэмбэлэн тухайын утга хамгийн бага байх утгыг хамгийн эхэнд тавьдгаараа онцлогтой. Pop болон add гэсэн 2 үйлдэлтэй. Үйлдэл тус бүр log(n) хугацаа зарцуулдаг байна.
+
+\begin{lstlisting}[language=Pseudo]
+Dijkstra(G, l, s):
+    for each vertex v in V
+        v.dist = infinity
+        v.prev = null
+        v.visited = false
+    s.dist = 0
+
+    Q = all vertices in a priority queue (min-heap) by dist
+
+    while Q is not empty
+        u = Extract-Min(Q)
+
+        for each neighbor v of u
+            if u.dist + weight(u, v) < v.dist
+                v.dist = u.dist + l(u, v)
+                v.prev = u
+                Decrease-Key(Q, v, v.dist)
 \end{lstlisting}
+
+
+\subsection{Хугацаа болон санах ой зарцуулалт}
+
+\textbf{Хугацаа зарцуулалт:}  
+\[
+O((V + E) \log V)
+\] 
+Энд priority queue (min-heap) ашигласнаар зангилаа нэмэх, устгах, шинэчлэх үйлдлүүд logV хугацаа шаардана. Ирмэг бүрийг нэг удаа шалгах тул нийт хугацаа \(O((V + E) \log V)\) болно.
+
+\textbf{Санах ой зарцуулалт:}  
+\[
+O(V + E)
+\] 
+Priority queue болон графын хөрш зангилааны жагсаалт хадгалагдаж, нийт санах ой нь графын хэмжээнд пропорциональ байна.

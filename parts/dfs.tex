@@ -1,18 +1,45 @@
 \section{Depth-First Search (DFS)}
 
-\subsection{Principle}
-DFS explores as deep as possible before backtracking.
+\subsection{Танилцуулга}
+DFS алгоритм нь графын зангилаануудын сонгогдсон хөршийн зангилаануудыг эхэлж шалгадгаараа мөн stack өгөгдлийн бүтэц ашигладгаараа BFS-ээс ялгардаг. Тухайн сонгогдсон түвшиний бүх зангилаа шалгах бус эхлээд байж болох хамгийн гүнзгий түвшин рүү явж шалгалт хийгээд түүнийхээ дараа тэндээсээ нэг түвшин түвшинээр ухарч хайлтыг тухайн замаараа дуустал нь хийдэг байна. 
 
-\subsection{Pseudocode}
-\begin{lstlisting}
-procedure DFS(Graph, v)
-    mark v as visited
-    for each neighbor u of v do
-        if u is not visited then
-            DFS(Graph, u)
+\subsection{Үндсэн зарчим Pseudocode}
+
+BFS-ээс ганцхан өөрчлөгдөж буй зүйл нь stack өгөгдлийн бүтэц буюу \textbf{First-In-Last-Out} төрлийг ашигласнаар эхлээд хамгийн гүнзгий түвшнийг шалгадаг. Stack өгөгдлийн бүтцийн гол 2 үйлдэл нь \textbf{add} болон \textbf{pop} бөгөөд элемент нэмэх болон элемент гаргах үйлдлийг тус тус хийнэ.
+
+\begin{lstlisting}[language=Pseudo]
+DFS(V, E, s):
+    for each vertex v in V - {s}
+        v.state = unvisited
+        v.dist = infinity
+        v.pred = null
+    s.state = visited
+    s.dist = 0
+    s.pred = null
+    Set stack Q = null
+    add(Q, s)
+    while Q != null
+        v = pop(Q)
+        for each u in Adj[v]
+            if u.state == unvisited
+                u.state = visited
+                u.dist = v.dist + 1
+                u.pred = v
+                add(Q, u)
+        v.state = complete    
 \end{lstlisting}
 
-\subsection{Complexity}
+\subsection{Хугацаа болон санах ой зарцуулалт}
+
+\textbf{Хугацаа зарцуулалт:} 
 \[
-\text{Time: } O(V + E), \quad \text{Space: } O(V)
-\]
+O(V + E)
+\] 
+Энд \(V\) нь зангилааны, \(E\) нь ирмэгийн тоо.  
+DFS-д бүх зангилаа зөвхөн нэг удаа орж, хөршүүд шалгагддаг тул нийт хугацаа \(O(V + E)\) болно.
+
+\textbf{Санах ой зарцуулалт:}
+\[
+O(V)
+\] 
+Рекурсив stack эсвэл гарын stack-д хөрш зангилааны мэдээлэл хадгалагддаг. Хамгийн муу тохиолдолд (жигд урт замтай графт) stack нь бүх зангилааг агуулж болох тул санах ой нь \(O(V)\) байна.
